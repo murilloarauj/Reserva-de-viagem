@@ -1,0 +1,91 @@
+<h1>Exemplo - Reactive Form</h1>
+<form [formGroup]="formReserva" (ngSubmit)="submit()">
+  <label for="destino">Destino:</label>
+  <select id="destino" formControlName="destino" class="form-control" [ngClass]="{ errorInput: formReserva.get('destino')?.invalid && formReserva.get('destino')?.touched}"
+  >
+    <option value="Paris">Paris</option>
+    <option value="Nova York">Nova York</option>
+    <option value="Tóquio">Tóquio</option>
+    <option value="Rio de Janeiro">Rio de Janeiro</option>
+  </select>
+  <div class="error">
+    @if (
+      (formReserva.get('destino')?.touched || formReserva.get('destino')?.dirty) &&
+      formReserva.get('destino')?.invalid
+    ) {
+      <span>Destino é obrigatório.</span>
+    }
+  </div>
+    <label for="dataIda">Data de Ida:</label>
+    <input type="date" id="dataIda" formControlName="dataIda" class="form-control" [ngClass]="{'errorInput' : formReserva.get('dataIda')?.invalid 
+    && formReserva.get('dataIda')?.touched}" />
+    <div class="error">
+        @if((formReserva.get('dataIda')?.touched ||
+        formReserva.get('dataIda')?.dirty) &&
+        formReserva.get('dataIda')?.invalid)
+        {
+        <span>
+            @if(formReserva.get('dataIda')?.getError('required')){
+            Data de ida é obrigatório.
+            }
+        </span>
+        }
+    </div>
+
+    <label for="dataVolta">Data de Volta:</label>
+    <input type="date" id="dataVolta" formControlName="dataVolta" class="form-control" [ngClass]="{'errorInput' : formReserva.get('dataVolta')?.invalid 
+    && formReserva.get('dataVolta')?.touched}" />
+    <div class="error">
+        @if((formReserva.get('dataVolta')?.touched ||
+        formReserva.get('dataVolta')?.dirty) &&
+        formReserva.get('dataVolta')?.invalid)
+        {
+        <span>
+            @if(formReserva.get('dataVolta')?.getError('required')){
+            Data de Volta é obrigatório.
+            }
+        </span>
+        }
+    </div>
+    <label for="numPassageiros">Número de Passageiros:</label>
+    <input type="number" id="numPassageiros" formControlName="numPassageiros" class="form-control" required min="1" max="5"
+     [ngClass]="{'errorInput' : formReserva.get('numPassageiros')?.invalid 
+    && formReserva.get('numPassageiros')?.touched}" />
+    <div class="error">
+        @if((formReserva.get('numPassageiros')?.touched ||
+        formReserva.get('numPassageiros')?.dirty) &&
+        formReserva.get('numPassageiros')?.invalid)
+        {
+        <span>
+            @if(formReserva.get('numPassageiros')?.getError('required')){
+            Número de Passageiros é obrigatório.
+            }
+            @if(formReserva.get('numPassageiros')?.getError('min')){
+            O número de passageiros deve estar entre 1 e 5
+            }
+            @if(formReserva.get('numPassageiros')?.getError('max')){
+            O número de passageiros deve estar entre 1 e 5
+            }
+        </span>
+        }
+    </div>
+     <label for="email">Email:</label>
+    <input type="email" id="email" formControlName="email" class="form-control" [ngClass]="{'errorInput' : formReserva.get('email')?.invalid 
+    && formReserva.get('email')?.touched}" />
+    <div class="error">
+        @if((formReserva.get('email')?.touched ||
+        formReserva.get('email')?.dirty) &&
+        formReserva.get('email')?.invalid)
+        {
+        <span>
+            @if(formReserva.get('email')?.getError('required')){
+            E-mail é obrigatório.
+            }
+            @if(formReserva.get('email')?.getError('email')){
+            E-mail inválido.
+            }
+        </span>
+        }
+    </div>
+    <button class="btn btn-primary" type="submit" [disabled]="formReserva.invalid" (click)="clear()">Enviar</button>
+</form>
